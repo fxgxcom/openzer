@@ -32,6 +32,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File site/build.ps1
 `build.ps1` reads `site/pages.json` for per-page labels and writes the four
 HTML files next to it. No external dependency or network access is needed.
 
+The icons and the header logo are generated from the app's own brand asset
+`assets/branding/logo.png`, so the site always matches the app icon:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File site/build-assets.ps1
+```
+
 ## Structure
 
 ```
@@ -43,6 +50,14 @@ site/
   template.html     Shared layout and styles
   pages.json        Per-page metadata
   build.ps1         Generator (source of truth: the Flutter app strings)
+  build-assets.ps1  Icon generator (source: assets/branding/logo.png)
+  logo.png          App logo, black glyph, for the light theme
+  logo-white.png    App logo, white glyph, for the dark theme
+  icon-512.png      App icon tile (manifest, og:image)
+  icon-192.png      App icon tile (manifest)
+  favicon-180.png   Apple touch icon
+  favicon-32.png    Browser tab icon
+  site.webmanifest  PWA icon and theme metadata
   .nojekyll         Serve files as-is, no Jekyll build
   robots.txt
 ```
